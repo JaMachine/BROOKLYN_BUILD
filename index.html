@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Brooklyn Build — капітальне будівництво, інженерні мережі, ремонт, проектування та операції з нерухомістю.">
     <title>Brooklyn Build</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght=300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -16,7 +18,7 @@
             <div class="estate-image">
                 <picture>
                     <source media="(max-width: 768px)" srcset="estateMobile.png">
-                    <img src="estate.png" alt="BROOKLYN BUILD">
+                    <img src="estate.png" alt="Brooklyn Build" fetchpriority="high" decoding="async">
                 </picture>
             </div>
         </main>
@@ -24,36 +26,40 @@
         <div class="content-wrapper">
             <header class="header">
                 <div class="logo">
-                    <img src="logo.png" alt="Логотип">
+                    <img src="logo.png" alt="Brooklyn Build" decoding="async">
                 </div>
-                
-                <nav class="nav-menu" id="mobile-nav-menu">
+
+                <nav class="nav-menu" id="mobile-nav-menu" aria-label="Головна навігація">
                     <div class="menu-mobile-logo">
-                        <img src="logo.png" alt="Brooklyn Build">
+                        <img src="logo.png" alt="Brooklyn Build" decoding="async">
                     </div>
 
                     <div class="nav-buttons-wrapper">
                         <div class="dropdown-wrapper">
-                            <button class="nav-btn" id="services-btn">Наші послуги</button>
+                            <button class="nav-btn" id="services-btn" type="button" aria-expanded="false" aria-controls="services-dropdown">
+                                Наші послуги
+                            </button>
                             <div class="dropdown-menu hidden" id="services-dropdown">
-                                <button class="sub-nav-btn" data-target="service-building">капітальне будівництво</button>
-                                <button class="sub-nav-btn" data-target="service-networks">інженерні мережі</button>
-                                <button class="sub-nav-btn" data-target="service-repair">ремонт та оздоблення</button>
-                                <button class="sub-nav-btn" data-target="service-design">проектування та дизайн</button>
-                                <button class="sub-nav-btn" data-target="service-estate">операції з нерухомістю</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-building">капітальне будівництво</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-networks">інженерні мережі</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-repair">ремонт та оздоблення</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-design">проектування та дизайн</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-estate">операції з нерухомістю</button>
                             </div>
                         </div>
-                        <button class="nav-btn" id="to-gallery-btn">Галерея</button>
-                        <a href="contacts.html" class="nav-btn" id="to-contacts-btn" style="text-decoration: none; display: inline-block; width: 100%;">Контакти</a>
+                        <button class="nav-btn" id="to-gallery-btn" type="button">Галерея</button>
+                        <a href="contacts.html" class="nav-btn" id="to-contacts-btn">Контакти</a>
                     </div>
                 </nav>
             </header>
         </div>
     </div>
 
+    <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
     <div id="services-page" class="services-scroll-container">
-        
-        <section id="service-building" class="service-card">
+
+        <section id="service-building" class="service-card reveal">
             <div class="service-header">
                 <span class="service-num">01</span>
                 <h2>Капітальне будівництво</h2>
@@ -64,7 +70,7 @@
             <div class="service-divider"></div>
         </section>
 
-        <section id="service-networks" class="service-card">
+        <section id="service-networks" class="service-card reveal">
             <div class="service-header">
                 <span class="service-num">02</span>
                 <h2>Інженерні мережі</h2>
@@ -75,7 +81,7 @@
             <div class="service-divider"></div>
         </section>
 
-        <section id="service-repair" class="service-card">
+        <section id="service-repair" class="service-card reveal">
             <div class="service-header">
                 <span class="service-num">03</span>
                 <h2>Ремонт та оздоблення</h2>
@@ -86,7 +92,7 @@
             <div class="service-divider"></div>
         </section>
 
-        <section id="service-design" class="service-card">
+        <section id="service-design" class="service-card reveal">
             <div class="service-header">
                 <span class="service-num">04</span>
                 <h2>Проектування та дизайн</h2>
@@ -97,28 +103,28 @@
             <div class="service-divider"></div>
         </section>
 
-        <section id="service-estate" class="service-card">
+        <section id="service-estate" class="service-card reveal">
             <div class="service-header">
                 <span class="service-num">05</span>
                 <h2>Операції з нерухомістю</h2>
             </div>
             <p class="service-desc">
-                Повний юридичний супровід та консалтинг при купівлі, продажу або оренді житлової та комерційної нерухомості. Експертна оцінка об'єктів, перевірка документации та мінімізація будь-яких ризиків під час укладання угод.
+                Повний юридичний супровід та консалтинг при купівлі, продажу або оренді житлової та комерційної нерухомості. Експертна оцінка об'єктів, перевірка документації та мінімізація будь-яких ризиків під час укладання угод.
             </p>
         </section>
 
-        <footer id="landing-contacts" class="footer-contacts-block">
+        <footer id="landing-contacts" class="footer-contacts-block reveal">
             <div class="info-block">
                 <h2 class="contacts-title">Наші <span>контакти</span></h2>
 
                 <div class="contact-block">
                     <div class="contact-label">Телефон</div>
                     <a href="tel:+380960906699" class="phone-link">
-                        <div class="phone-icon">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <span class="phone-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
                             </svg>
-                        </div>
+                        </span>
                         +380 (96) 090 66 99
                     </a>
                 </div>
@@ -146,7 +152,7 @@
                 <div class="map-frame">
                     <iframe
                         src="https://maps.google.com/maps?q=Marina+Bay+Sands,+10+Bayfront+Avenue,+Singapore+018956&t=m&z=16&output=embed&iwloc=near"
-                        allowfullscreen=""
+                        allowfullscreen
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                         title="Marina Bay Sands, Singapore">
@@ -157,8 +163,8 @@
         </footer>
     </div>
 
-    <button class="menu-toggle" id="menu-toggle-btn" aria-label="Відкрити меню">
-        <div class="burger-icon">
+    <button class="menu-toggle" id="menu-toggle-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-nav-menu">
+        <div class="burger-icon" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
@@ -167,30 +173,13 @@
 
     <div class="phone-widget" id="phone-widget">
         <a href="tel:+380960906699" class="phone-number">+380 (96) 090 66 99</a>
-        <button class="phone-btn" id="phone-btn" aria-label="Зателефонувати">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <button class="phone-btn" id="phone-btn" type="button" aria-label="Показати телефон" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
                 <path d="M6.62 10.79a15.15 15.15 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27 11.72 11.72 0 003.74.6 1 1 0 011 1v3.5a1 1 0 01-1 1A16 16 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.6 3.74 1 1 0 01-.27 1.1l-2.21 2.22z"/>
             </svg>
         </button>
     </div>
 
-    <div id="gallery-page" class="page-container gallery-container hidden">
-        <header class="header-stub" style="display: flex; justify-content: space-between; align-items: center;">
-            <div class="logo stub-logo">
-                <img src="logo.png" alt="Логотип">
-            </div>
-            <button class="nav-btn back-btn" id="close-gallery-btn" style="margin-right: 40px;">Назад</button>
-        </header>
-        
-        <div class="gallery-scroll-view">
-            <div class="gallery-feed">
-                <img src="img1.jpg" alt="Об'єкт 1">
-                <img src="img2.jpg" alt="Об'єкт 2">
-                <img src="img3.jpg" alt="Об'єкт 3">
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

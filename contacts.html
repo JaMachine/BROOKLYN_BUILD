@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
     <title>Brooklyn Build — Контакти</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +15,7 @@
             --gold: #D4AF37;
             --gold-dark: #8B6508;
             --text-light: #e0e0e0;
-            --text-dim: #888;
+            --text-dim: #888888;
         }
 
         body {
@@ -23,6 +24,7 @@
             font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         body::before {
@@ -30,113 +32,74 @@
             position: fixed;
             inset: 0;
             background-image:
-                radial-gradient(ellipse at 20% 50%, rgba(139,101,8,0.08) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.05) 0%, transparent 50%);
+                radial-gradient(ellipse at 20% 50%, rgba(139, 101, 8, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
 
-        /* ---- HEADER ---- */
-        .header {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%;
-            padding: 14px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 100;
-            background: linear-gradient(to bottom, rgba(10,10,10,0.96) 0%, transparent 100%);
-            backdrop-filter: blur(6px);
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
         }
 
+        /* ---- FIXED CORNER CONTROLS ---- */
         .logo {
-            flex-shrink: 0;
+            position: fixed;
+            top: 20px;
+            left: max(24px, calc(50% - 416px));
+            z-index: 100;
+            mix-blend-mode: lighten;
         }
 
         .logo img {
             max-width: 70px;
             height: auto;
-            filter: drop-shadow(0px 4px 12px rgba(0,0,0,0.8));
+            display: block;
+            filter: contrast(1.12) brightness(0.95);
         }
 
-        /* Centre badge */
-        .header-badge {
+        .close-btn {
+            position: fixed;
+            top: 34px;
+            right: max(24px, calc(50% - 416px));
+            z-index: 100;
+            width: 42px;
+            height: 42px;
+            background: var(--gold-dark);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 3px;
-            flex: 1;
-            pointer-events: none;
-            min-width: 0;
-        }
-
-        .header-badge .badge-label {
-            font-size: 8px;
-            font-weight: 600;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            white-space: nowrap;
-        }
-
-        .header-badge .badge-title {
-            font-size: 13px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #fff;
-            white-space: nowrap;
-        }
-
-        .header-badge .badge-title span {
-            color: var(--gold);
-        }
-
-        .header-badge .badge-line {
-            width: 36px;
-            height: 1px;
-            background: linear-gradient(to right, transparent, var(--gold), transparent);
-        }
-
-        .back-btn {
-            flex-shrink: 0;
-            background: rgba(30,30,30,0.6);
-            color: var(--text-light);
-            border: 2px solid var(--gold-dark);
-            padding: 9px 20px;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            backdrop-filter: blur(8px);
-            transition: all 0.3s ease;
+            justify-content: center;
+            color: #ffffff;
             text-decoration: none;
-            display: inline-block;
-            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .back-btn:hover {
-            background: rgba(212,175,55,0.2);
-            color: var(--gold);
-            border-color: var(--gold);
-            box-shadow: 0 0 20px rgba(212,175,55,0.3);
+        .close-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
         }
 
         /* ---- PAGE ---- */
         .page-wrapper {
             position: relative;
             z-index: 1;
-            padding-top: 120px;
+            padding-top: 110px;
             padding-bottom: 60px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* INFO */
         .info-block {
             width: 100%;
             max-width: 520px;
@@ -151,24 +114,23 @@
             line-height: 1.1;
             margin-bottom: 36px;
             letter-spacing: 1px;
-            color: #fff;
+            color: #ffffff;
         }
 
-        .contacts-title span { color: var(--gold); }
+        .contacts-title span {
+            color: var(--gold);
+        }
 
         .contact-block {
             margin-bottom: 26px;
-            animation: fadeUp 0.8s ease forwards;
+            animation: fadeUp 0.7s ease forwards;
+            animation-delay: calc(var(--order, 0) * 0.1s);
             opacity: 0;
         }
 
-        .contact-block:nth-child(2) { animation-delay: 0.05s; }
-        .contact-block:nth-child(3) { animation-delay: 0.15s; }
-        .contact-block:nth-child(4) { animation-delay: 0.25s; }
-
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(18px); }
-            to   { opacity: 1; transform: translateY(0); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .contact-label {
@@ -198,34 +160,46 @@
         .phone-link::after {
             content: '';
             position: absolute;
-            bottom: 0; left: 50%;
+            bottom: 0;
+            left: 50%;
             transform: translateX(-50%);
-            width: 0; height: 2px;
+            width: 0;
+            height: 2px;
             background: var(--gold);
-            transition: width 0.4s ease;
+            transition: width 0.35s ease;
         }
 
-        .phone-link:hover { color: var(--gold); }
-        .phone-link:hover::after { width: 100%; }
+        .phone-link:hover {
+            color: var(--gold);
+        }
+
+        .phone-link:hover::after {
+            width: 100%;
+        }
 
         .phone-icon {
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             border: 1px solid var(--gold-dark);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: all 0.3s ease;
-            background: rgba(212,175,55,0.05);
+            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(212, 175, 55, 0.05);
         }
 
         .phone-link:hover .phone-icon {
             border-color: var(--gold);
-            background: rgba(212,175,55,0.15);
-            box-shadow: 0 0 15px rgba(212,175,55,0.2);
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
         }
 
-        .phone-icon svg { width: 15px; height: 15px; fill: var(--gold); }
+        .phone-icon svg {
+            width: 15px;
+            height: 15px;
+            fill: var(--gold);
+        }
 
         .address-text {
             font-size: 15px;
@@ -234,15 +208,9 @@
             line-height: 1.7;
         }
 
-        .address-text strong {
-            color: #fff;
-            display: block;
-            font-weight: 600;
-            font-size: 16px;
-        }
-
         .gold-divider {
-            width: 60px; height: 2px;
+            width: 60px;
+            height: 2px;
             background: linear-gradient(to right, transparent, var(--gold), transparent);
             margin: 24px auto;
         }
@@ -259,9 +227,9 @@
             position: relative;
             border: 2px solid var(--gold-dark);
             box-shadow:
-                0 0 0 1px rgba(212,175,55,0.12),
-                0 20px 60px rgba(0,0,0,0.75),
-                0 0 40px rgba(139,101,8,0.2);
+                0 0 0 1px rgba(212, 175, 55, 0.12),
+                0 20px 60px rgba(0, 0, 0, 0.75),
+                0 0 40px rgba(139, 101, 8, 0.2);
             overflow: hidden;
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
@@ -269,16 +237,17 @@
         .map-frame:hover {
             border-color: var(--gold);
             box-shadow:
-                0 0 0 1px rgba(212,175,55,0.3),
-                0 24px 70px rgba(0,0,0,0.85),
-                0 0 50px rgba(212,175,55,0.18);
+                0 0 0 1px rgba(212, 175, 55, 0.3),
+                0 24px 70px rgba(0, 0, 0, 0.85),
+                0 0 50px rgba(212, 175, 55, 0.18);
         }
 
         .map-frame::before,
         .map-frame::after {
             content: '';
             position: absolute;
-            width: 14px; height: 14px;
+            width: 14px;
+            height: 14px;
             border-color: var(--gold);
             border-style: solid;
             z-index: 3;
@@ -286,7 +255,7 @@
         }
 
         .map-frame::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
-        .map-frame::after  { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+        .map-frame::after { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 
         .map-frame iframe {
             width: 100%;
@@ -305,7 +274,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
             z-index: 2;
         }
 
@@ -320,21 +289,35 @@
 
         /* ---- MOBILE ---- */
         @media (max-width: 640px) {
-            .header {
-                padding: 12px 16px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
+            .logo {
+                top: 14px;
+                left: 16px;
             }
-            .header-badge { display: none; }
-            .back-btn {
-                justify-self: auto;
-                padding: 8px 14px;
-                font-size: 10px;
-                letter-spacing: 1px;
+            .logo img {
+                max-width: 64px;
             }
-            .logo img { max-width: 64px; }
-            .map-frame iframe { height: 240px; }
+            .close-btn {
+                top: 26px;
+                right: 16px;
+                width: 40px;
+                height: 40px;
+            }
+            .page-wrapper {
+                padding-top: 100px;
+            }
+            .map-frame iframe {
+                height: 240px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .contact-block {
+                animation: none;
+                opacity: 1;
+            }
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -342,39 +325,35 @@
 
     <header class="header">
         <div class="logo">
-            <img src="logo2.png" alt="Brooklyn Build">
+            <img src="logo2.png" alt="Brooklyn Build" decoding="async">
         </div>
 
-        <!-- Badge in the centre of header -->
-        <div class="header-badge">
-            <span class="badge-label">Контакти</span>
-            <div class="badge-line"></div>
-            <span class="badge-title">Brooklyn <span>Build</span></span>
-        </div>
-
-        <a href="index.html" class="back-btn">← Назад</a>
+        <a href="index.html" class="close-btn" aria-label="Повернутися на головну">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </a>
     </header>
 
-    <div class="page-wrapper">
-
+    <main class="page-wrapper">
         <div class="info-block">
             <h1 class="contacts-title">Наші <span>контакти</span></h1>
 
-            <div class="contact-block">
+            <div class="contact-block" style="--order: 0;">
                 <div class="contact-label">Телефон</div>
                 <a href="tel:+380960906699" class="phone-link">
-                    <div class="phone-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <span class="phone-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
                         </svg>
-                    </div>
+                    </span>
                     +380 (96) 090 66 99
                 </a>
             </div>
 
             <div class="gold-divider"></div>
 
-            <div class="contact-block">
+            <div class="contact-block" style="--order: 1;">
                 <div class="contact-label">Адреса офісу</div>
                 <div class="address-text">
                     10 Bayfront Avenue<br>
@@ -382,7 +361,7 @@
                 </div>
             </div>
 
-            <div class="contact-block">
+            <div class="contact-block" style="--order: 2;">
                 <div class="contact-label">Графік роботи</div>
                 <div class="address-text">
                     Пн — Пт: 09:00 – 18:00<br>
@@ -391,13 +370,12 @@
             </div>
         </div>
 
-        <!-- Map — plain embed, no API key needed, pin works -->
         <div class="map-wrapper">
             <div class="map-frame">
                 <div class="map-inset"></div>
                 <iframe
                     src="https://maps.google.com/maps?q=Marina+Bay+Sands,+10+Bayfront+Avenue,+Singapore+018956&t=m&z=16&output=embed&iwloc=near"
-                    allowfullscreen=""
+                    allowfullscreen
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     title="Marina Bay Sands, Singapore">
@@ -405,8 +383,7 @@
             </div>
             <p class="map-caption">Marina Bay Sands, Singapore</p>
         </div>
-
-    </div>
+    </main>
 
 </body>
 </html>
