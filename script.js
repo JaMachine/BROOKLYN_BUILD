@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuBackdrop = document.getElementById('menu-backdrop');
     const phoneWidget = document.getElementById('phone-widget');
     const phoneBtn = document.getElementById('phone-btn');
+    const scrollHomeBtn = document.getElementById('scroll-home-btn');
 
     const servicesBtn = document.getElementById('services-btn');
     const servicesDropdown = document.getElementById('services-dropdown');
@@ -40,6 +41,18 @@ document.addEventListener('DOMContentLoaded', () => {
         phoneBtn.setAttribute('aria-expanded', String(isOpen));
     }
 
+    function updateScrollHomeBtn() {
+        if (!scrollHomeBtn) return;
+        scrollHomeBtn.classList.toggle('visible', window.scrollY > 180);
+    }
+
+    if (scrollHomeBtn) {
+        scrollHomeBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        updateScrollHomeBtn();
+    }
+
     if (menuToggleBtn && mobileNavMenu) {
         menuToggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -71,9 +84,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.sub-nav-btn').forEach((button) => {
         button.addEventListener('click', (e) => {
-            e.preventDefault();
             const targetId = button.getAttribute('data-target');
-            const targetEl = targetId ? document.getElementById(targetId) : null;
+            if (!targetId) {
+                setMobileMenuState(false);
+                setDropdownState(false);
+                return;
+            }
+
+            e.preventDefault();
+            const targetEl = document.getElementById(targetId);
             if (!targetEl) return;
 
             setMobileMenuState(false);
@@ -111,11 +130,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Скрываем номер телефона при начале скролла страницы
     window.addEventListener('scroll', () => {
         if (phoneWidget && phoneWidget.classList.contains('active')) {
             setPhoneWidgetState(false);
         }
+        updateScrollHomeBtn();
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
@@ -132,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
-    // Плавна поява блоків послуг при скролі
     const revealItems = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && revealItems.length) {
         const observer = new IntersectionObserver((entries, obs) => {

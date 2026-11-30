@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0a">
-    <meta name="description" content="Brooklyn Build — капітальне будівництво, інженерні мережі, ремонт, проектування та операції з нерухомістю.">
+    <meta name="description" content="Brooklyn Build — капітальне будівництво, антидронові та вогнезахисні сітки, підземні укриття, інженерні мережі, ремонт, проектування та операції з нерухомістю.">
     <title>Brooklyn Build</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -41,6 +41,9 @@
                             </button>
                             <div class="dropdown-menu hidden" id="services-dropdown">
                                 <button class="sub-nav-btn" type="button" data-target="service-building">капітальне будівництво</button>
+                                <a class="sub-nav-btn" href="service-antidrone.html">антидронова захисна сітка</a>
+                                <a class="sub-nav-btn" href="service-shelters.html">підземні укриття</a>
+                                <a class="sub-nav-btn" href="service-firenet.html">вогнезахисна захисна сітка</a>
                                 <button class="sub-nav-btn" type="button" data-target="service-networks">інженерні мережі</button>
                                 <button class="sub-nav-btn" type="button" data-target="service-repair">ремонт та оздоблення</button>
                                 <button class="sub-nav-btn" type="button" data-target="service-design">проектування та дизайн</button>
@@ -70,9 +73,45 @@
             <div class="service-divider"></div>
         </section>
 
-        <section id="service-networks" class="service-card reveal">
+        <section id="service-antidrone" class="service-card reveal">
             <div class="service-header">
                 <span class="service-num">02</span>
+                <h2>Антидронова захисна сітка</h2>
+            </div>
+            <p class="service-desc">
+                Надійний захист промислових, складських, військових та інфраструктурних об'єктів від FPV-дронів із нержавіючої сталі AISI 316.
+            </p>
+            <a href="service-antidrone.html" class="service-more-btn">Докладніше</a>
+            <div class="service-divider"></div>
+        </section>
+
+        <section id="service-shelters" class="service-card reveal">
+            <div class="service-header">
+                <span class="service-num">03</span>
+                <h2>Підземні укриття</h2>
+            </div>
+            <p class="service-desc">
+                Організація виробництва та поставки модульних підземних укриттів з автономними системами життєзабезпечення та захистом від РХБЯ-загроз.
+            </p>
+            <a href="service-shelters.html" class="service-more-btn">Докладніше</a>
+            <div class="service-divider"></div>
+        </section>
+
+        <section id="service-firenet" class="service-card reveal">
+            <div class="service-header">
+                <span class="service-num">04</span>
+                <h2>Вогнезахисна захисна сітка</h2>
+            </div>
+            <p class="service-desc">
+                Вузлова захисна сітка з поліестеру з вогнезахистом (NFPA 705) та UV-стабілізацією для АЗС, мостів, складів і критичної інфраструктури.
+            </p>
+            <a href="service-firenet.html" class="service-more-btn">Докладніше</a>
+            <div class="service-divider"></div>
+        </section>
+
+        <section id="service-networks" class="service-card reveal">
+            <div class="service-header">
+                <span class="service-num">05</span>
                 <h2>Інженерні мережі</h2>
             </div>
             <p class="service-desc">
@@ -83,18 +122,18 @@
 
         <section id="service-repair" class="service-card reveal">
             <div class="service-header">
-                <span class="service-num">03</span>
+                <span class="service-num">06</span>
                 <h2>Ремонт та оздоблення</h2>
             </div>
             <p class="service-desc">
-                Комплексний ремонт приміщень будь-якої складності — від преміального євроремонту до висококласного авторського оздоблення. Використовуємо лише перевірені екологічні матеріали та гарантуємо філігранну точність виконання кожної деталі.
+                Комплексний ремонт приміщень будь-якої скласті — від преміального євроремонту до висококласного авторського оздоблення. Використовуємо лише перевірені екологічні матеріали та гарантуємо філігранну точність виконання кожної деталі.
             </p>
             <div class="service-divider"></div>
         </section>
 
         <section id="service-design" class="service-card reveal">
             <div class="service-header">
-                <span class="service-num">04</span>
+                <span class="service-num">07</span>
                 <h2>Проектування та дизайн</h2>
             </div>
             <p class="service-desc">
@@ -105,7 +144,7 @@
 
         <section id="service-estate" class="service-card reveal">
             <div class="service-header">
-                <span class="service-num">05</span>
+                <span class="service-num">08</span>
                 <h2>Операції з нерухомістю</h2>
             </div>
             <p class="service-desc">
@@ -179,6 +218,12 @@
             </svg>
         </button>
     </div>
+
+    <button class="scroll-home-btn" id="scroll-home-btn" type="button" aria-label="Повернутися догори">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+    </button>
 
     <script src="script.js" defer></script>
 </body>

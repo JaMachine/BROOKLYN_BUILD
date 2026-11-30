@@ -59,7 +59,7 @@
             filter: contrast(1.12) brightness(0.95);
         }
 
-        .close-btn {
+.close-btn {
             position: fixed;
             top: 34px;
             right: max(24px, calc(50% - 416px));
@@ -75,18 +75,18 @@
             color: #ffffff;
             text-decoration: none;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .close-btn svg {
-            width: 14px;
-            height: 14px;
+            width: 18px;
+            height: 18px;
             fill: currentColor;
         }
 
         .close-btn:hover {
-            transform: rotate(90deg);
-            box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+            transform: scale(1.08);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
         }
 
         /* ---- PAGE ---- */
@@ -328,9 +328,9 @@
             <img src="logo2.png" alt="Brooklyn Build" decoding="async">
         </div>
 
-        <a href="index.html" class="close-btn" aria-label="Повернутися на головну">
+  <a href="index.html" class="close-btn" aria-label="Повернутися на головну">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
             </svg>
         </a>
     </header>
