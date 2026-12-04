@@ -72,15 +72,15 @@ body.lightbox-open {
     z-index: 100;
     width: 42px;
     height: 42px;
-    background: var(--gold-dark);
-    border: 2px solid var(--gold);
+    background: transparent;
+    border: 1.5px solid var(--gold);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--gold);
     text-decoration: none;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    box-shadow: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -92,7 +92,8 @@ body.lightbox-open {
 
 .close-btn:hover {
     transform: scale(1.08);
-    box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+    background: rgba(212, 175, 55, 0.12);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
 }
 
 /* ---- LAYOUT ---- */
@@ -482,16 +483,20 @@ body.lightbox-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .lightbox-close {
     top: 20px;
     right: 20px;
+    background: transparent;
+    color: var(--gold);
 }
 
 .lightbox-close:hover {
     transform: rotate(90deg);
+    background: var(--gold);
+    color: #000000;
 }
 
 .lightbox-nav {
@@ -554,11 +559,23 @@ body.lightbox-open {
 }
 
 @media (max-width: 640px) {
+    .service-container {
+        padding: 12px 12px 48px;
+    }
+    .close-btn {
+        top: 22px;
+        right: 22px;
+        width: 38px;
+        height: 38px;
+        background: rgba(10, 10, 10, 0.45);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
     .photo-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        padding: 0 10px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 0 12px 6px;
     }
     .photo-card,
     .photo-card:first-child {
@@ -568,15 +585,32 @@ body.lightbox-open {
     .photo-card:first-child .photo-thumb-wrap,
     .photo-card:last-child .photo-thumb-wrap {
         clip-path: none;
+        aspect-ratio: 4 / 3;
     }
-    .photo-card:last-child {
-        grid-column: 1 / -1;
-    }
-    .photo-card:last-child .photo-thumb-wrap {
-        aspect-ratio: 16 / 10;
+    .photo-caption {
+        font-size: 12px;
+        padding: 12px 4px 14px;
     }
     .features-grid {
         grid-template-columns: 1fr;
+        row-gap: 0;
+        padding: 6px 18px;
+    }
+    .feature-item,
+    .feature-item:last-child {
+        grid-column: auto;
+        padding: 16px 0;
+    }
+    .feature-item + .feature-item {
+        border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .cta-links {
+        flex-direction: column;
+        width: 100%;
+    }
+    .cta-btn {
+        width: 100%;
+        text-align: center;
     }
 }
 
@@ -623,5 +657,120 @@ body.lightbox-open {
         right: auto;
         left: 100%;
         margin-left: 24px;
+    }
+}
+
+/* ---- PAGE LOAD: assemble ---- */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes snap-in {
+    from { opacity: 0; transform: translateY(44px) scale(0.94); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes banner-in {
+    from { opacity: 0; transform: scale(1.06); filter: brightness(0.6); }
+    to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes sweep {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100%); }
+}
+
+.poster {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero-block {
+    overflow: hidden;
+}
+
+.hero-banner {
+    animation: banner-in 1s ease-out 0.15s backwards;
+}
+
+.hero-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgba(243, 220, 140, 0.35) 50%, transparent 62%);
+    transform: translateX(-100%);
+    animation: sweep 1.3s ease-in-out 1s backwards;
+}
+
+.photo-card {
+    animation: snap-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.6s) backwards;
+}
+.photo-card:nth-child(1) { --d: 0.6s; }
+.photo-card:nth-child(2) { --d: 0.69s; }
+.photo-card:nth-child(3) { --d: 0.78s; }
+.photo-card:nth-child(4) { --d: 0.87s; }
+.photo-card:nth-child(5) { --d: 0.96s; }
+
+.feature-item {
+    animation: rise 0.6s ease-out var(--d, 1.1s) backwards;
+}
+.feature-icon {
+    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 1.1s) + 0.2s) backwards;
+}
+.feature-item:nth-child(1) { --d: 1.1s; }
+.feature-item:nth-child(2) { --d: 1.18s; }
+.feature-item:nth-child(3) { --d: 1.26s; }
+.feature-item:nth-child(4) { --d: 1.34s; }
+.feature-item:nth-child(5) { --d: 1.42s; }
+
+.close-btn {
+    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.3s backwards;
+}
+
+.service-cta {
+    animation: rise 0.6s ease-out 1.6s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---- PHOTO STRIP: slanted frames (desktop) ---- */
+@media (min-width: 641px) {
+    .photo-card {
+        --shape: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+        margin-left: calc(-1.6% + 6px);
+    }
+    .photo-card:first-child {
+        --shape: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+        margin-left: 0;
+    }
+    .photo-card:last-child {
+        --shape: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .photo-thumb-wrap {
+        background: var(--gold-dark);
+        transition: background-color 0.25s ease;
+    }
+    .photo-card:hover .photo-thumb-wrap,
+    .photo-card:focus-visible .photo-thumb-wrap {
+        background: var(--gold);
+    }
+    .photo-thumb-wrap img {
+        position: absolute;
+        inset: 2px;
+        width: calc(100% - 4px);
+        height: calc(100% - 4px);
+        clip-path: var(--shape);
+    }
+    .photo-card:hover .photo-thumb-wrap img {
+        transform: none;
     }
 }
