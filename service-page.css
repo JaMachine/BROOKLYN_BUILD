@@ -483,20 +483,16 @@ body.lightbox-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .lightbox-close {
     top: 20px;
     right: 20px;
-    background: transparent;
-    color: var(--gold);
 }
 
 .lightbox-close:hover {
     transform: rotate(90deg);
-    background: var(--gold);
-    color: #000000;
 }
 
 .lightbox-nav {
@@ -571,26 +567,6 @@ body.lightbox-open {
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
     }
-    .photo-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 0 12px 6px;
-    }
-    .photo-card,
-    .photo-card:first-child {
-        margin-left: 0;
-    }
-    .photo-card .photo-thumb-wrap,
-    .photo-card:first-child .photo-thumb-wrap,
-    .photo-card:last-child .photo-thumb-wrap {
-        clip-path: none;
-        aspect-ratio: 4 / 3;
-    }
-    .photo-caption {
-        font-size: 12px;
-        padding: 12px 4px 14px;
-    }
     .features-grid {
         grid-template-columns: 1fr;
         row-gap: 0;
@@ -615,29 +591,39 @@ body.lightbox-open {
 }
 
 /* ---- LIGHTBOX: fixed-size stage, buttons never move ---- */
+.lightbox {
+    touch-action: pan-y pinch-zoom;
+}
+
 .lightbox-stage {
+    --lb-h: min(70vh, 640px);
     position: relative;
     max-width: 100%;
+    height: var(--lb-h);
+    width: min(calc(var(--lb-h) * 1.1), calc(100vw - 260px));
 }
 
 .lightbox-stage img {
     display: block;
     border: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    background: #050505;
+}
+
+.lightbox-close {
+    background: transparent;
+    border-width: 1.5px;
+    color: var(--gold);
+}
+
+.lightbox-close:hover {
+    background: rgba(212, 175, 55, 0.12);
 }
 
 @media (min-width: 641px) {
-    .lightbox-stage {
-        --lb-h: min(70vh, 640px);
-        height: var(--lb-h);
-        width: min(calc(var(--lb-h) * 1.25), calc(100vw - 260px));
-    }
-    .lightbox-stage img {
-        width: 100%;
-        height: 100%;
-        max-height: none;
-        object-fit: contain;
-        background: #050505;
-    }
     .lightbox-close,
     .lightbox-nav {
         position: absolute;
@@ -646,17 +632,63 @@ body.lightbox-open {
         top: 0;
         right: auto;
         left: 100%;
-        margin-left: 24px;
+        margin-left: 18px;
     }
     .lightbox-prev {
         left: auto;
         right: 100%;
-        margin-right: 24px;
+        margin-right: 18px;
     }
     .lightbox-next {
         right: auto;
         left: 100%;
-        margin-left: 24px;
+        margin-left: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .lightbox {
+        padding: 12px;
+    }
+    .lightbox-inner {
+        width: 100%;
+        max-width: none;
+        max-height: none;
+    }
+    .lightbox-stage {
+        --lb-w: calc(100vw - 24px);
+        width: var(--lb-w);
+        height: min(62vh, calc(var(--lb-w) * 1.2));
+    }
+    .lightbox-nav {
+        position: absolute;
+        top: calc(100% + 14px);
+        bottom: auto;
+        transform: none;
+        width: 38px;
+        height: 38px;
+        background: transparent;
+    }
+    .lightbox-prev {
+        left: 0;
+        right: auto;
+    }
+    .lightbox-next {
+        right: 0;
+        left: auto;
+    }
+    .lightbox-caption {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 0 52px;
+    }
+    .lightbox-close {
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
     }
 }
 
@@ -742,7 +774,29 @@ body.lightbox-open {
     }
 }
 
-/* ---- PHOTO STRIP: slanted frames (desktop) ---- */
+/* ---- PHOTO STRIP: slanted frames ---- */
+.photo-thumb-wrap {
+    background: var(--gold-dark);
+    transition: background-color 0.25s ease;
+}
+.photo-card:hover .photo-thumb-wrap,
+.photo-card:focus-visible .photo-thumb-wrap {
+    background: var(--gold);
+}
+.photo-thumb-wrap img {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    clip-path: var(--shape);
+}
+.photo-card:hover .photo-thumb-wrap img {
+    transform: none;
+}
+.photo-plate {
+    display: none;
+}
+
 @media (min-width: 641px) {
     .photo-card {
         --shape: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
@@ -755,22 +809,130 @@ body.lightbox-open {
     .photo-card:last-child {
         --shape: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
     }
-    .photo-thumb-wrap {
-        background: var(--gold-dark);
-        transition: background-color 0.25s ease;
+}
+
+/* ---- PHOTO STRIP: mobile, 2 + 3 per row, caption plates on the photos ---- */
+@media (max-width: 640px) {
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        row-gap: 0;
+        padding: 0 0 8px;
     }
-    .photo-card:hover .photo-thumb-wrap,
-    .photo-card:focus-visible .photo-thumb-wrap {
-        background: var(--gold);
+    .photo-card {
+        --s: 22px;
+        --m: calc(var(--s) - 6px);
+        --lt: 0px;
+        --lb: 0px;
+        --rt: 0px;
+        --rb: 0px;
+        --shape-r: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+        --shape-l: polygon(var(--s) 0, 100% 0, 100% 100%, 0 100%);
+        --shape-lr: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+        margin-left: 0;
+        justify-self: start;
     }
-    .photo-thumb-wrap img {
-        position: absolute;
-        inset: 2px;
-        width: calc(100% - 4px);
-        height: calc(100% - 4px);
+    /* row 1: two photos */
+    .photo-card:nth-child(1) {
+        grid-column: 1 / span 3;
+        width: calc(100% + var(--m) / 2);
+        --shape: var(--shape-r);
+        --rt: calc(var(--s) * 0.72);
+        --rb: var(--s);
+    }
+    .photo-card:nth-child(2) {
+        grid-column: 4 / span 3;
+        width: calc(100% + var(--m) / 2);
+        margin-left: calc(var(--m) / -2);
+        --shape: var(--shape-l);
+        --lt: calc(var(--s) * 0.28);
+    }
+    /* row 2: three photos */
+    .photo-card:nth-child(3) {
+        grid-column: 1 / span 2;
+        width: calc(100% + var(--m) * 2 / 3);
+        --shape: var(--shape-r);
+        --rb: calc(var(--s) * 0.28);
+    }
+    .photo-card:nth-child(4) {
+        grid-column: 3 / span 2;
+        width: calc(100% + var(--m) * 2 / 3);
+        margin-left: calc(var(--m) / -3);
+        --shape: var(--shape-lr);
+        --lt: var(--s);
+        --lb: calc(var(--s) * 0.72);
+        --rb: calc(var(--s) * 0.28);
+    }
+    .photo-card:nth-child(5) {
+        grid-column: 5 / span 2;
+        width: calc(100% + var(--m) * 2 / 3);
+        margin-left: calc(var(--m) * -2 / 3);
+        --shape: var(--shape-l);
+        --lt: var(--s);
+        --lb: calc(var(--s) * 0.72);
+    }
+    .photo-card .photo-thumb-wrap,
+    .photo-card:first-child .photo-thumb-wrap,
+    .photo-card:last-child .photo-thumb-wrap {
         clip-path: var(--shape);
+        aspect-ratio: 1 / 1.1;
+    }
+    .photo-card:nth-child(n + 3) {
+        margin-top: -2px;
+    }
+    .photo-card:nth-child(n + 3) .photo-thumb-wrap {
+        aspect-ratio: 1 / 1.3;
+    }
+    .photo-caption {
+        display: none;
+    }
+    .photo-plate {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        bottom: 2px;
+        height: 28%;
+        padding: 0 calc(max(var(--rt), var(--rb)) + 6px) 0 calc(max(var(--lt), var(--lb)) + 6px);
+        overflow: hidden;
+        text-align: center;
+        background: rgba(10, 10, 10, 0.82);
+        box-shadow: inset 0 2px 0 var(--gold-dark);
+        clip-path: polygon(var(--lt) 0, calc(100% - var(--rt)) 0, calc(100% - var(--rb)) 100%, var(--lb) 100%);
+        color: #ffffff;
+        font-size: clamp(8px, 2.4vw, 10px);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        line-height: 1.3;
+    }
+    .photo-card:nth-child(n + 3) .photo-plate {
+        top: 2px;
+        bottom: auto;
+        box-shadow: inset 0 -2px 0 var(--gold-dark);
+    }
+}
+
+/* ---- TOUCH: no sticky hover after a tap ---- */
+.lightbox button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) {
+    .lightbox-nav:hover {
+        background: transparent;
+        color: var(--gold);
+    }
+    .lightbox-close:hover {
+        background: transparent;
+        transform: none;
+    }
+    .photo-card:hover .photo-thumb-wrap {
+        background: var(--gold-dark);
     }
     .photo-card:hover .photo-thumb-wrap img {
-        transform: none;
+        filter: none;
     }
 }
