@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -36,21 +36,29 @@
 
                     <div class="nav-buttons-wrapper">
                         <div class="dropdown-wrapper">
-                            <button class="nav-btn" id="services-btn" type="button" aria-expanded="false" aria-controls="services-dropdown">
-                                Наші послуги
+                            <button class="nav-btn" id="structures-btn" type="button" aria-expanded="false" aria-controls="structures-dropdown">
+                                Захисні споруди
                             </button>
-                            <div class="dropdown-menu hidden" id="services-dropdown">
-                                <button class="sub-nav-btn" type="button" data-target="service-building">капітальне будівництво</button>
-                                <a class="sub-nav-btn" href="service-antidrone.html">антидронова захисна сітка</a>
-                                <a class="sub-nav-btn" href="service-shelters.html">підземні укриття</a>
-                                <a class="sub-nav-btn" href="service-firenet.html">вогнезахисна сітка</a>
-                                <button class="sub-nav-btn" type="button" data-target="service-networks">інженерні мережі</button>
-                                <button class="sub-nav-btn" type="button" data-target="service-repair">ремонт та оздоблення</button>
-                                <button class="sub-nav-btn" type="button" data-target="service-design">проектування та дизайн</button>
-                                <button class="sub-nav-btn" type="button" data-target="service-estate">операції з нерухомістю</button>
+                            <div class="dropdown-menu hidden" id="structures-dropdown">
+                                <a class="sub-nav-btn" href="service-antidrone.html">Антидронова сітка</a>
+                                <a class="sub-nav-btn" href="service-firenet.html">Вогнезахисна сітка</a>
+                                <a class="sub-nav-btn" href="service-shelters.html">Підземні укриття</a>
                             </div>
                         </div>
-                        <button class="nav-btn" id="to-gallery-btn" type="button">Галерея</button>
+
+                        <div class="dropdown-wrapper">
+                            <button class="nav-btn" id="services-btn" type="button" aria-expanded="false" aria-controls="services-dropdown">
+                                Всі послуги
+                            </button>
+                            <div class="dropdown-menu hidden" id="services-dropdown">
+                                <button class="sub-nav-btn" type="button" data-target="service-building">Капітальне будівництво</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-networks">Інженерні мережі</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-repair">Ремонт та оздоблення</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-design">Проектування та дизайн</button>
+                                <button class="sub-nav-btn" type="button" data-target="service-estate">Операції з нерухомістю</button>
+                            </div>
+                        </div>
+
                         <a href="contacts.html" class="nav-btn" id="to-contacts-btn">Контакти</a>
                     </div>
                 </nav>
@@ -74,7 +82,7 @@
 
         <section id="service-antidrone" class="service-card reveal">
             <div class="service-header">
-                <h2>Антидронова захисна сітка</h2>
+                <h2>Антидронова сітка</h2>
             </div>
             <p class="service-desc">
                 Надійний захист промислових, складських, військових та інфраструктурних об'єктів від FPV-дронів із нержавіючої сталі AISI 316.

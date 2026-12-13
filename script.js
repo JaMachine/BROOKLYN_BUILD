@@ -6,18 +6,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const phoneBtn = document.getElementById('phone-btn');
     const scrollHomeBtn = document.getElementById('scroll-home-btn');
 
-    const servicesBtn = document.getElementById('services-btn');
-    const servicesDropdown = document.getElementById('services-dropdown');
-    const galleryBtn = document.getElementById('to-gallery-btn');
-    const mobileLogo = document.querySelector('.menu-mobile-logo');
+    // Випадаючі меню: «Захисні споруди» та «Всі послуги»
+    const dropdowns = Array.from(document.querySelectorAll('.dropdown-wrapper'))
+        .map((wrapper) => ({
+            wrapper,
+            btn: wrapper.querySelector('.nav-btn'),
+            menu: wrapper.querySelector('.dropdown-menu')
+        }))
+        .filter((dd) => dd.btn && dd.menu);
 
-    function setDropdownState(isOpen) {
-        if (!servicesDropdown || !servicesBtn) return;
-        servicesDropdown.classList.toggle('hidden', !isOpen);
-        servicesBtn.setAttribute('aria-expanded', String(isOpen));
-        if (mobileLogo) {
-            mobileLogo.classList.toggle('fade-out', isOpen);
-        }
+    function setDropdownState(dd, isOpen) {
+        dd.menu.classList.toggle('hidden', !isOpen);
+        dd.btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeAllDropdowns(except) {
+        dropdowns.forEach((dd) => {
+            if (dd !== except) setDropdownState(dd, false);
+        });
     }
 
     function setMobileMenuState(isOpen) {
@@ -31,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.toggle('menu-open', isOpen);
 
         if (!isOpen) {
-            setDropdownState(false);
+            closeAllDropdowns();
         }
     }
 
@@ -73,21 +79,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (servicesBtn && servicesDropdown) {
-        servicesBtn.addEventListener('click', (e) => {
+    // Клік по «Захисні споруди» / «Всі послуги»: відкриває своє меню, інше закриває
+    dropdowns.forEach((dd) => {
+        dd.btn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const willOpen = servicesDropdown.classList.contains('hidden');
-            setDropdownState(willOpen);
+            const willOpen = dd.menu.classList.contains('hidden');
+            closeAllDropdowns(dd);
+            setDropdownState(dd, willOpen);
         });
-    }
+    });
 
+    // Пункти випадаючих меню: або прокрутка до розділу (data-target), або перехід за посиланням
     document.querySelectorAll('.sub-nav-btn').forEach((button) => {
         button.addEventListener('click', (e) => {
             const targetId = button.getAttribute('data-target');
             if (!targetId) {
                 setMobileMenuState(false);
-                setDropdownState(false);
+                closeAllDropdowns();
                 return;
             }
 
@@ -96,18 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!targetEl) return;
 
             setMobileMenuState(false);
-            setDropdownState(false);
+            closeAllDropdowns();
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     });
-
-    if (galleryBtn) {
-        galleryBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            setMobileMenuState(false);
-            window.location.href = 'tetris.html';
-        });
-    }
 
     document.addEventListener('click', (e) => {
         if (
@@ -117,12 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
             (!menuToggleBtn || !menuToggleBtn.contains(e.target))
         ) {
             setMobileMenuState(false);
-        } else if (
-            servicesDropdown &&
-            !servicesDropdown.classList.contains('hidden') &&
-            (!mobileNavMenu || !mobileNavMenu.contains(e.target))
-        ) {
-            setDropdownState(false);
+        } else if (!e.target.closest('.dropdown-wrapper')) {
+            closeAllDropdowns();
         }
 
         if (phoneWidget && phoneWidget.classList.contains('active') && !phoneWidget.contains(e.target)) {
@@ -140,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             setMobileMenuState(false);
-            setDropdownState(false);
+            closeAllDropdowns();
             setPhoneWidgetState(false);
         }
     });
