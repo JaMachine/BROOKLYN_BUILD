@@ -1006,7 +1006,11 @@ body.menu-open {
     }
 
     #structures-dropdown .sub-nav-btn {
-        padding: 12px 6px;
+        padding: 14px 6px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 1.1px;
+        color: var(--text-light);
     }
 
     #services-dropdown .sub-nav-btn:not(:last-child) {
