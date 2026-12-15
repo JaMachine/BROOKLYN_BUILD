@@ -964,3 +964,139 @@ body.menu-open {
         animation: none;
     }
 }
+
+/* ==========================================================================
+   14. МОБІЛЬНЕ МЕНЮ: «Всі послуги» без заголовка (завжди розкрито), «Захисні споруди» розкривається з анімацією
+   ========================================================================== */
+@keyframes dd-item-in {
+    from { opacity: 0; transform: translateX(-18px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+    .nav-menu .nav-btn {
+        padding: 14px 6px;
+        font-size: 16px;
+        letter-spacing: 1.1px;
+    }
+
+    /* «Всі послуги»: заголовка немає, пункти завжди на місці й виглядають як звичайні пункти меню */
+    #services-btn {
+        display: none;
+    }
+
+    #services-dropdown,
+    #services-dropdown.hidden {
+        display: flex;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        animation: none;
+    }
+
+    #services-dropdown .sub-nav-btn {
+        padding: 14px 6px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 1.1px;
+        color: var(--text-light);
+    }
+
+    #structures-dropdown .sub-nav-btn {
+        padding: 12px 6px;
+    }
+
+    #services-dropdown .sub-nav-btn:not(:last-child) {
+        background-image: linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.8) 12%, rgba(212, 175, 55, 0.8) 88%, transparent 100%);
+        background-size: 100% 1px;
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+    }
+
+    /* «Захисні споруди»: плавне розкриття висоти + пункти по черзі виїжджають */
+    #structures-dropdown,
+    #structures-dropdown.hidden {
+        display: flex;
+        overflow: hidden;
+        transform: none;
+        animation: none;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.4s ease, visibility 0.4s;
+    }
+
+    #structures-dropdown {
+        max-height: 240px;
+    }
+
+    #structures-dropdown.hidden {
+        max-height: 0;
+        padding-bottom: 0;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    #structures-dropdown:not(.hidden) .sub-nav-btn {
+        animation: dd-item-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        animation-delay: calc(0.1s + var(--j, 0) * 0.07s);
+    }
+
+    #structures-dropdown .sub-nav-btn:nth-child(1) { --j: 0; }
+    #structures-dropdown .sub-nav-btn:nth-child(2) { --j: 1; }
+    #structures-dropdown .sub-nav-btn:nth-child(3) { --j: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #structures-dropdown,
+    #structures-dropdown:not(.hidden) .sub-nav-btn {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   15. МОБІЛЬНЕ МЕНЮ: «Захисні споруди» між «Проектування» та «Операції з нерухомістю», без стрілочки
+   ========================================================================== */
+@media (max-width: 768px) {
+    .dropdown-wrapper > .nav-btn::after {
+        display: none;
+    }
+
+    /* пункти «Всі послуги» стають прямими елементами загального списку,
+       щоб між ними можна було вставити «Захисні споруди» через order */
+    .dropdown-wrapper--flat,
+    #services-dropdown,
+    #services-dropdown.hidden {
+        display: contents;
+    }
+
+    #services-dropdown .sub-nav-btn {
+        background-image: linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.8) 12%, rgba(212, 175, 55, 0.8) 88%, transparent 100%);
+        background-size: 100% 1px;
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+    }
+
+    #services-dropdown .sub-nav-btn:nth-child(1) { order: 1; --i: 0; }
+    #services-dropdown .sub-nav-btn:nth-child(2) { order: 2; --i: 1; }
+    #services-dropdown .sub-nav-btn:nth-child(3) { order: 3; --i: 2; }
+    #services-dropdown .sub-nav-btn:nth-child(4) { order: 4; --i: 3; }
+    .nav-buttons-wrapper > .dropdown-wrapper:not(.dropdown-wrapper--flat) { order: 5; --i: 4; }
+    #services-dropdown .sub-nav-btn:nth-child(5) { order: 6; --i: 5; }
+    #to-contacts-btn { order: 7; --i: 6; }
+
+    /* пункти «вилітають» при відкритті меню (обгортка «Всі послуги» тепер без блоку) */
+    .nav-menu.open #services-dropdown .sub-nav-btn {
+        animation: menu-fly 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
+        animation-delay: calc(0.15s + var(--i, 0) * 0.07s);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu.open #services-dropdown .sub-nav-btn {
+        animation: none;
+    }
+}
