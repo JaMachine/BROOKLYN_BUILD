@@ -370,38 +370,30 @@ body.menu-open {
 .phone-link {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
     text-decoration: none;
     color: #ffffff;
     font-size: clamp(20px, 2.5vw, 24px);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
     transition: color 0.3s ease;
+}
+
+.phone-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    gap: 8px;
+}
+
+.phone-links .phone-link {
+    justify-content: flex-start;
 }
 
 .phone-link:hover {
     color: var(--gold);
-}
-
-.phone-icon {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--gold-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(212, 175, 55, 0.05);
-    transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.phone-link:hover .phone-icon {
-    border-color: var(--gold);
-    background: rgba(212, 175, 55, 0.15);
-}
-
-.phone-icon svg {
-    width: 15px;
-    height: 15px;
-    fill: var(--gold);
 }
 
 .address-text {

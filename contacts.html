@@ -53,10 +53,10 @@
         }
 
         .logo img {
-            max-width: 70px;
+            max-width: 100px;
             height: auto;
             display: block;
-            filter: contrast(1.12) brightness(0.95);
+            filter: contrast(1.12) brightness(1.4);
         }
 
 .close-btn {
@@ -146,15 +146,29 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
             text-decoration: none;
             color: #ffffff;
             font-size: clamp(20px, 2.8vw, 28px);
             font-weight: 700;
             letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
             transition: color 0.3s ease;
             position: relative;
             padding-bottom: 4px;
+        }
+
+        .phone-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: max-content;
+            max-width: 100%;
+            margin: 0 auto;
+            gap: 8px;
+        }
+
+        .phone-links .phone-link {
+            justify-content: flex-start;
         }
 
         .phone-link::after {
@@ -175,30 +189,6 @@
 
         .phone-link:hover::after {
             width: 100%;
-        }
-
-        .phone-icon {
-            width: 36px;
-            height: 36px;
-            border: 1px solid var(--gold-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-            background: rgba(212, 175, 55, 0.05);
-        }
-
-        .phone-link:hover .phone-icon {
-            border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.15);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
-        }
-
-        .phone-icon svg {
-            width: 15px;
-            height: 15px;
-            fill: var(--gold);
         }
 
         .address-text {
@@ -294,7 +284,7 @@
                 left: 16px;
             }
             .logo img {
-                max-width: 64px;
+                max-width: 90px;
             }
             .close-btn {
                 top: 26px;
@@ -341,14 +331,10 @@
 
             <div class="contact-block" style="--order: 0;">
                 <div class="contact-label">Телефон</div>
-                <a href="tel:+380960906699" class="phone-link">
-                    <span class="phone-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-                        </svg>
-                    </span>
-                    +380 (96) 090 66 99
-                </a>
+                <div class="phone-links">
+                    <a href="tel:+380960906699" class="phone-link">+380 (96) 090 66 99</a>
+                    <a href="tel:+380979527801" class="phone-link">+380 (97) 952 78 01</a>
+                </div>
             </div>
 
             <div class="gold-divider"></div>
@@ -356,8 +342,7 @@
             <div class="contact-block" style="--order: 1;">
                 <div class="contact-label">Адреса офісу</div>
                 <div class="address-text">
-                    10 Bayfront Avenue<br>
-                    Singapore, 018956
+                    Київ, вул. Гоголівська, 14
                 </div>
             </div>
 
@@ -374,14 +359,14 @@
             <div class="map-frame">
                 <div class="map-inset"></div>
                 <iframe
-                    src="https://maps.google.com/maps?q=Marina+Bay+Sands,+10+Bayfront+Avenue,+Singapore+018956&t=m&z=16&output=embed&iwloc=near"
+                    src="https://maps.google.com/maps?q=%D0%9A%D0%B8%D1%97%D0%B2,+%D0%B2%D1%83%D0%BB.+%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0,+14&t=m&z=16&output=embed&iwloc=near"
                     allowfullscreen
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
-                    title="Marina Bay Sands, Singapore">
+                    title="Київ, вул. Гоголівська, 14">
                 </iframe>
             </div>
-            <p class="map-caption">Marina Bay Sands, Singapore</p>
+            <p class="map-caption">Київ, вул. Гоголівська, 14</p>
         </div>
     </main>
 
