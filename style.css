@@ -840,18 +840,18 @@ body.menu-open {
         width: 100%;
         gap: 0;
         margin-top: 0;
-        background-image: linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.8) 12%, rgba(212, 175, 55, 0.8) 88%, transparent 100%);
-        background-size: 100% 1px;
-        background-position: 0 0;
+        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
+        background-size: calc(100% - 6px) 1px;
+        background-position: 6px 0;
         background-repeat: no-repeat;
     }
 
     /* тонка золота лінія під кожним пунктом, затухає по краях */
     .nav-buttons-wrapper > .dropdown-wrapper,
     .nav-buttons-wrapper > .nav-btn {
-        background-image: linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.8) 12%, rgba(212, 175, 55, 0.8) 88%, transparent 100%);
-        background-size: 100% 1px;
-        background-position: 0 100%;
+        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
+        background-size: calc(100% - 6px) 1px;
+        background-position: 6px 100%;
         background-repeat: no-repeat;
     }
 
@@ -901,9 +901,9 @@ body.menu-open {
     }
 
     .nav-menu .sub-nav-btn:not(:last-child) {
-        background-image: linear-gradient(to right, rgba(212, 175, 55, 0.5) 0, transparent 100%);
-        background-size: 100% 1px;
-        background-position: 0 100%;
+        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
+        background-size: calc(100% - 6px) 1px;
+        background-position: 6px 100%;
         background-repeat: no-repeat;
     }
 
@@ -948,8 +948,7 @@ body.menu-open {
         height: auto;
     }
 
-    /* auto-відступи центрують список у вільному місці під логотипом;
-       якщо список розкрито й не влазить, меню просто скролиться з верху */
+    /* auto-відступи центрують список у панелі; якщо список не влазить, меню скролиться */
     .nav-buttons-wrapper {
         margin: auto 0;
     }
@@ -1011,9 +1010,9 @@ body.menu-open {
     }
 
     #services-dropdown .sub-nav-btn:not(:last-child) {
-        background-image: linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.8) 12%, rgba(212, 175, 55, 0.8) 88%, transparent 100%);
-        background-size: 100% 1px;
-        background-position: 0 100%;
+        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
+        background-size: calc(100% - 6px) 1px;
+        background-position: 6px 100%;
         background-repeat: no-repeat;
     }
 
@@ -1074,9 +1073,9 @@ body.menu-open {
     }
 
     #services-dropdown .sub-nav-btn {
-        background-image: linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.8) 12%, rgba(212, 175, 55, 0.8) 88%, transparent 100%);
-        background-size: 100% 1px;
-        background-position: 0 100%;
+        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
+        background-size: calc(100% - 6px) 1px;
+        background-position: 6px 100%;
         background-repeat: no-repeat;
     }
 
