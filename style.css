@@ -926,7 +926,7 @@ body.menu-open {
 }
 
 /* ==========================================================================
-   13. МОБІЛЬНЕ БОКОВЕ МЕНЮ: логотип зверху, пункти по центру по вертикалі
+   13. МОБІЛЬНЕ БОКОВЕ МЕНЮ: пункти по центру по вертикалі
    ========================================================================== */
 @keyframes menu-logo-in {
     from { opacity: 0; transform: scale(0.85); }
@@ -935,11 +935,11 @@ body.menu-open {
 
 @media (max-width: 768px) {
     .nav-menu {
-        padding: 28px 24px 100px;
+        padding: 28px 24px;
     }
 
     .menu-mobile-logo {
-        margin: 0;
+        display: none;
     }
 
     .menu-mobile-logo img {
