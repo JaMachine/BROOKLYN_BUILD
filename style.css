@@ -1176,3 +1176,21 @@ body.menu-open {
         transform: translateY(0) scale(1);
     }
 }
+
+/* ==========================================================================
+   17. E-MAIL У БЛОЦІ КОНТАКТІВ
+   ========================================================================== */
+.email-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: clamp(15px, 4.2vw, 20px);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.email-link:hover {
+    color: var(--gold);
+}

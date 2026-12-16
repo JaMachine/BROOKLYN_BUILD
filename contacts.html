@@ -142,6 +142,39 @@
             padding-bottom: 4px;
         }
 
+        .email-link {
+            display: inline-block;
+            position: relative;
+            padding-bottom: 4px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: clamp(15px, 4.2vw, 20px);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            overflow-wrap: anywhere;
+            transition: color 0.3s ease;
+        }
+
+        .email-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.35s ease;
+        }
+
+        .email-link:hover {
+            color: var(--gold);
+        }
+
+        .email-link:hover::after {
+            width: 100%;
+        }
+
         .phone-links {
             display: flex;
             flex-direction: column;
@@ -317,9 +350,14 @@
                 </div>
             </div>
 
+            <div class="contact-block" style="--order: 1;">
+                <div class="contact-label">Електронна пошта</div>
+                <a href="mailto:brooklynbuildllc@gmail.com" class="email-link">brooklynbuildllc@gmail.com</a>
+            </div>
+
             <div class="gold-divider"></div>
 
-            <div class="contact-block" style="--order: 1;">
+            <div class="contact-block" style="--order: 2;">
                 <div class="contact-label">Адреса офісу</div>
                 <div class="address-text">
                     Київ, вул. Гоголівська, 14
@@ -328,7 +366,7 @@
 
             <div class="gold-divider"></div>
 
-            <div class="contact-block" style="--order: 2;">
+            <div class="contact-block" style="--order: 3;">
                 <div class="contact-label">Графік роботи</div>
                 <div class="address-text">
                     Пн — Пт: 09:00 – 18:00<br>
