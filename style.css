@@ -1095,3 +1095,84 @@ body.menu-open {
         animation: none;
     }
 }
+
+/* ==========================================================================
+   16. МОБІЛЬНА ВЕРСІЯ: кнопки меню, телефону й «додому» у стилі сторінки укриттів
+   (прозорі, тонке золоте кільце, золота іконка)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .scroll-home-btn,
+    .menu-toggle,
+    .phone-btn {
+        width: 44px;
+        height: 44px;
+        background: rgba(10, 10, 10, 0.45);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid var(--gold);
+        color: var(--gold);
+        box-shadow: none;
+    }
+
+    .scroll-home-btn {
+        top: 22px;
+        right: 22px;
+    }
+
+    .scroll-home-btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .burger-icon {
+        width: 20px;
+        height: 14px;
+    }
+
+    .burger-icon span {
+        height: 2px;
+        background-color: var(--gold);
+    }
+
+    .menu-toggle.active .burger-icon span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle.active .burger-icon span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .phone-number {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        padding: 0;
+        background: rgba(10, 10, 10, 0.45);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid var(--gold);
+        border-right: none;
+        border-radius: 22px 0 0 22px;
+        color: var(--text-light);
+        font-size: 14px;
+    }
+
+    .phone-widget.active .phone-number {
+        padding: 0 14px 0 18px;
+    }
+
+    .phone-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (hover: none) {
+    .scroll-home-btn:hover {
+        box-shadow: none;
+    }
+
+    .scroll-home-btn.visible:hover {
+        transform: translateY(0) scale(1);
+    }
+}

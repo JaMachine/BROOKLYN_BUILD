@@ -44,23 +44,6 @@
         }
 
         /* ---- FIXED CORNER CONTROLS ---- */
-        .logo {
-            position: fixed;
-            top: 20px;
-            left: max(24px, calc(50% - 416px));
-            z-index: 100;
-            mix-blend-mode: lighten;
-        }
-
-        .logo img {
-            width: 42px;
-            height: 42px;
-            max-width: none;
-            object-fit: contain;
-            display: block;
-            filter: contrast(1.12) brightness(1.4);
-        }
-
 .close-btn {
             position: fixed;
             top: 34px;
@@ -281,19 +264,17 @@
 
         /* ---- MOBILE ---- */
         @media (max-width: 640px) {
-            .logo {
-                top: 14px;
-                left: 16px;
-            }
-            .logo img {
-                width: 40px;
-                height: 40px;
-            }
             .close-btn {
-                top: 26px;
-                right: 16px;
-                width: 40px;
-                height: 40px;
+                top: 22px;
+                right: 22px;
+                width: 38px;
+                height: 38px;
+                background: rgba(10, 10, 10, 0.45);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                border: 1.5px solid var(--gold);
+                color: var(--gold);
+                box-shadow: none;
             }
             .page-wrapper {
                 padding-top: 100px;
@@ -317,10 +298,6 @@
 <body>
 
     <header class="header">
-        <div class="logo">
-            <img src="logo2.png" alt="Brooklyn Build" decoding="async">
-        </div>
-
   <a href="index.html" class="close-btn" aria-label="Повернутися на головну">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
