@@ -1120,3 +1120,17 @@ body.lightbox-open {
         aspect-ratio: 1 / 1.1;
     }
 }
+
+/* ---- права колонка: ціни + умови (сторінка вогнезахисної сітки) ---- */
+.panel-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    align-self: start;
+}
+
+.terms-row--stack {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+}
