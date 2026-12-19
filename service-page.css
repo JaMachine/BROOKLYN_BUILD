@@ -1134,3 +1134,22 @@ body.lightbox-open {
     grid-template-columns: 1fr;
     margin-top: 0;
 }
+
+/* ---- заголовок шапки завжди вміщується в ширину екрана ----
+   найдовше слово (ВОГНЕЗАХИСНА) ≈ 9,43em; 9,9 — з невеликим запасом.
+   Віднімається ширина полів: рамка, внутрішні відступи шапки та контейнера. */
+.hero-live .hero-title {
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+    .hero-live .hero-title {
+        font-size: min(64px, calc((100vw - 62px) / 9.9));
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1300px) {
+    .hero-live .hero-title {
+        font-size: min(76px, calc((100vw - 322px) / 9.9));
+    }
+}
