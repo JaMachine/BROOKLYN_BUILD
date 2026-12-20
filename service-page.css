@@ -1153,3 +1153,101 @@ body.lightbox-open {
         font-size: min(76px, calc((100vw - 322px) / 9.9));
     }
 }
+
+/* ==========================================================================
+   МОБІЛЬНА ВЕРСІЯ: «додому» — ліворуч унизу, кнопка телефону — праворуч унизу
+   ========================================================================== */
+.phone-widget {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .service-container {
+        padding-bottom: 100px;
+    }
+
+    .close-btn {
+        top: auto;
+        right: auto;
+        bottom: 30px;
+        left: 25px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .close-btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .phone-widget {
+        display: flex;
+        align-items: center;
+        position: fixed;
+        bottom: 30px;
+        right: 25px;
+        z-index: 99970;
+    }
+
+    .phone-number {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        padding: 0;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        background: rgba(10, 10, 10, 0.45);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid var(--gold);
+        border-right: none;
+        border-radius: 22px 0 0 22px;
+        color: var(--text-light);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: max-width 0.4s ease, opacity 0.3s ease, padding 0.4s ease;
+    }
+
+    .phone-widget.active .phone-number {
+        max-width: 220px;
+        opacity: 1;
+        padding: 0 14px 0 18px;
+    }
+
+    .phone-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: rgba(10, 10, 10, 0.45);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid var(--gold);
+        border-radius: 50%;
+        color: var(--gold);
+        cursor: pointer;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.3s ease;
+    }
+
+    .phone-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .phone-widget.active .phone-btn {
+        transform: rotate(135deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phone-number,
+    .phone-btn {
+        transition: none;
+    }
+}
