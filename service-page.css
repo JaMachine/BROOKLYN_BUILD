@@ -390,8 +390,7 @@ body.lightbox-open {
 /* ---- FOOTER CTA ---- */
 .service-cta {
     text-align: center;
-    padding-top: 32px;
-    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    padding-top: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
