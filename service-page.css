@@ -1250,3 +1250,97 @@ body.lightbox-open {
         transition: none;
     }
 }
+
+/* ==========================================================================
+   СТОРІНКА «ІНЖЕНЕРНІ МЕРЕЖІ»: розділи, заголовки, смуги з 3 фото
+   ========================================================================== */
+.poster-heading {
+    padding: 22px 36px 16px;
+    border-top: 1px solid var(--gold-dark);
+    background: #0d0a07;
+    font-size: clamp(14px, 1.6vw, 17px);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.poster-lead {
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-light);
+}
+
+.poster-lead:last-child {
+    margin-bottom: 0;
+}
+
+.poster-body--flush {
+    border-top: 0;
+    padding-top: 4px;
+}
+
+.gallery-section + .gallery-section {
+    padding-top: 0;
+}
+
+@media (min-width: 901px) {
+    .features-grid--3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .features-grid--3 .feature-item:last-child {
+        grid-column: auto;
+    }
+}
+
+.cta-tagline {
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+@media (max-width: 640px) {
+    .poster-heading {
+        padding: 18px 18px 14px;
+    }
+
+    /* 3 фото: 2 + 1 (третє на всю ширину) */
+    .photo-grid--three .photo-card:nth-child(3) {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-left: 0;
+        --shape: var(--shape-lr);
+        --lt: var(--s);
+        --lb: calc(var(--s) * 0.72);
+        --rt: 0px;
+        --rb: calc(var(--s) * 0.28);
+    }
+
+    .photo-grid--three .photo-card:nth-child(3) .photo-thumb-wrap {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* 5 колонок із довгими словами в заголовках: значок зверху, текст на всю ширину колонки */
+@media (min-width: 901px) {
+    .features-grid--stack {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .features-grid--stack .feature-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+.terms-row--objects {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    margin-top: 0;
+}
