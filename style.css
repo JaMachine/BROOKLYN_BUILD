@@ -1203,3 +1203,23 @@ body.menu-open {
         display: none;
     }
 }
+
+/* ==========================================================================
+   19. МОБІЛЬНА ВЕРСІЯ: кнопка телефону з'являється з анімацією (як кнопка «додому» на інших сторінках)
+   ========================================================================== */
+@keyframes phone-pop {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+    .phone-widget {
+        animation: phone-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1s backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .phone-widget {
+        animation: none;
+    }
+}

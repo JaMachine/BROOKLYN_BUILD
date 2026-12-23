@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="service-page.css?v=5">
+    <link rel="stylesheet" href="service-page.css?v=6">
 </head>
 <body>
 
@@ -43,7 +43,14 @@
                 <p class="hero-sub">Комплексні рішення для житлових, комерційних та промислових об'єктів</p>
             </header>
 
-            <h2 class="poster-heading">Зовнішні інженерні мережі</h2>
+            <nav class="section-nav" aria-label="Розділи сторінки">
+                <a href="#networks-external">Зовнішні мережі</a>
+                <a href="#networks-internal">Внутрішні мережі</a>
+                <a href="#networks-experience">Досвід робіт</a>
+                <a href="#networks-complex">Комплексне виконання</a>
+            </nav>
+
+            <h2 class="poster-heading" id="networks-external">Зовнішні інженерні мережі</h2>
             <section class="features-grid features-grid--stack" aria-label="Напрямки зовнішніх мереж">
                 <div class="feature-item">
                     <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.2 4 6 6.8 6 10.2a6 6 0 0 1-12 0C6 9.8 8.8 7 12 3z"/></svg>
@@ -93,21 +100,21 @@
                     <button type="button" class="photo-card" data-full="networks-ext-2.jpg" data-caption="Прокладання трубопроводів">
                         <div class="photo-thumb-wrap">
                             <img src="networks-ext-2.jpg" alt="Прокладання трубопроводів у траншеї" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Прокладання трубопроводів</span>
+                            <span class="photo-plate" aria-hidden="true">Прокладка труб</span>
                         </div>
                         <span class="photo-caption">Прокладання трубопроводів</span>
                     </button>
                     <button type="button" class="photo-card" data-full="networks-ext-3.jpg" data-caption="Монтаж трубопроводу краном">
                         <div class="photo-thumb-wrap">
                             <img src="networks-ext-3.jpg" alt="Опускання труби в траншею краном" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Монтаж трубопроводу краном</span>
+                            <span class="photo-plate" aria-hidden="true">Монтаж краном</span>
                         </div>
                         <span class="photo-caption">Монтаж трубопроводу краном</span>
                     </button>
                 </div>
             </section>
 
-            <h2 class="poster-heading">Внутрішні інженерні мережі</h2>
+            <h2 class="poster-heading" id="networks-internal">Внутрішні інженерні мережі</h2>
             <section class="features-grid features-grid--3" aria-label="Напрямки внутрішніх мереж">
                 <div class="feature-item">
                     <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M8 6v12M12 6v12M16 6v12"/></svg>
@@ -143,21 +150,21 @@
                     <button type="button" class="photo-card" data-full="networks-int-2.jpg" data-caption="Колекторний вузол">
                         <div class="photo-thumb-wrap">
                             <img src="networks-int-2.jpg" alt="Колекторний вузол водопостачання" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Колекторний вузол</span>
+                            <span class="photo-plate" aria-hidden="true">Колектор</span>
                         </div>
                         <span class="photo-caption">Колекторний вузол</span>
                     </button>
                     <button type="button" class="photo-card" data-full="networks-int-3.jpg" data-caption="Внутрішня каналізація">
                         <div class="photo-thumb-wrap">
                             <img src="networks-int-3.jpg" alt="Монтаж внутрішньої каналізації" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Внутрішня каналізація</span>
+                            <span class="photo-plate" aria-hidden="true">Каналізація</span>
                         </div>
                         <span class="photo-caption">Внутрішня каналізація</span>
                     </button>
                 </div>
             </section>
 
-            <h2 class="poster-heading">Досвід виконання робіт</h2>
+            <h2 class="poster-heading" id="networks-experience">Досвід виконання робіт</h2>
             <div class="poster-body poster-body--flush">
                 <p class="poster-lead">Наші робітники виконували будівельно-монтажні роботи на об'єктах:</p>
                 <div class="terms-row terms-row--objects">
@@ -169,7 +176,7 @@
                 </div>
             </div>
             <section class="gallery-section" aria-label="Досвід виконання робіт: фото">
-                <div class="photo-grid photo-grid--four">
+                <div class="photo-grid photo-grid--three">
                     <button type="button" class="photo-card" data-full="networks-exp-1.jpg" data-caption="Камера в котловані">
                         <div class="photo-thumb-wrap">
                             <img src="networks-exp-1.jpg" alt="Бетонна камера в котловані з кріпленням" loading="lazy" decoding="async">
@@ -187,25 +194,18 @@
                     <button type="button" class="photo-card" data-full="networks-exp-3.jpg" data-caption="Прокладання трубопроводів">
                         <div class="photo-thumb-wrap">
                             <img src="networks-exp-3.jpg" alt="Трубопроводи в бетонному лотку" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Прокладання трубопроводів</span>
+                            <span class="photo-plate" aria-hidden="true">Прокладка труб</span>
                         </div>
                         <span class="photo-caption">Прокладання трубопроводів</span>
-                    </button>
-                    <button type="button" class="photo-card" data-full="networks-exp-4.jpg" data-caption="Земляні роботи">
-                        <div class="photo-thumb-wrap">
-                            <img src="networks-exp-4.jpg" alt="Роботи в котловані з екскаватором" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Земляні роботи</span>
-                        </div>
-                        <span class="photo-caption">Земляні роботи</span>
                     </button>
                 </div>
             </section>
             <section class="gallery-section" aria-label="Досвід виконання робіт: фото">
-                <div class="photo-grid photo-grid--four">
+                <div class="photo-grid photo-grid--three">
                     <button type="button" class="photo-card" data-full="networks-exp-5.jpg" data-caption="Трубопроводи в шахті">
                         <div class="photo-thumb-wrap">
                             <img src="networks-exp-5.jpg" alt="Трубопроводи всередині шахти" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Трубопроводи в шахті</span>
+                            <span class="photo-plate" aria-hidden="true">Труби в шахті</span>
                         </div>
                         <span class="photo-caption">Трубопроводи в шахті</span>
                     </button>
@@ -215,13 +215,6 @@
                             <span class="photo-plate" aria-hidden="true">Запірна арматура</span>
                         </div>
                         <span class="photo-caption">Запірна арматура</span>
-                    </button>
-                    <button type="button" class="photo-card" data-full="networks-exp-7.jpg" data-caption="Монтаж каналізації">
-                        <div class="photo-thumb-wrap">
-                            <img src="networks-exp-7.jpg" alt="Монтаж каналізаційних труб біля колодязя" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Монтаж каналізації</span>
-                        </div>
-                        <span class="photo-caption">Монтаж каналізації</span>
                     </button>
                     <button type="button" class="photo-card" data-full="networks-exp-8.jpg" data-caption="Труба великого діаметра">
                         <div class="photo-thumb-wrap">
@@ -233,7 +226,7 @@
                 </div>
             </section>
 
-            <h2 class="poster-heading">Комплексне виконання</h2>
+            <h2 class="poster-heading" id="networks-complex">Комплексне виконання</h2>
             <div class="poster-body poster-body--flush">
                 <p class="poster-lead">Виконуємо земляні роботи, улаштування та кріплення траншей, монтаж трубопроводів великого діаметра, фасонних частин, камер і колодязів, запірної арматури, зварювальні роботи, випробування мереж та технічний супровід.</p>
             </div>
@@ -256,7 +249,7 @@
                     <button type="button" class="photo-card" data-full="networks-cmp-3.jpg" data-caption="Монтаж колодязя та труб">
                         <div class="photo-thumb-wrap">
                             <img src="networks-cmp-3.jpg" alt="Монтаж колодязя та труб, вигляд зверху" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Монтаж колодязя та труб</span>
+                            <span class="photo-plate" aria-hidden="true">Монтаж колодязя</span>
                         </div>
                         <span class="photo-caption">Монтаж колодязя та труб</span>
                     </button>
@@ -274,14 +267,14 @@
                     <button type="button" class="photo-card" data-full="networks-cmp-5.jpg" data-caption="Монтаж каналізаційної труби">
                         <div class="photo-thumb-wrap">
                             <img src="networks-cmp-5.jpg" alt="Монтаж каналізаційної труби біля колодязя" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Монтаж каналізаційної труби</span>
+                            <span class="photo-plate" aria-hidden="true">Монтаж труби</span>
                         </div>
                         <span class="photo-caption">Монтаж каналізаційної труби</span>
                     </button>
                     <button type="button" class="photo-card" data-full="networks-cmp-6.jpg" data-caption="Опускання труби в траншею">
                         <div class="photo-thumb-wrap">
                             <img src="networks-cmp-6.jpg" alt="Опускання труби в траншею з кріпленням" loading="lazy" decoding="async">
-                            <span class="photo-plate" aria-hidden="true">Опускання труби в траншею</span>
+                            <span class="photo-plate" aria-hidden="true">Опускання труби</span>
                         </div>
                         <span class="photo-caption">Опускання труби в траншею</span>
                     </button>

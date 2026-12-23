@@ -1310,11 +1310,26 @@ body.lightbox-open {
         padding: 18px 18px 14px;
     }
 
-    /* 3 фото: 2 + 1 (третє на всю ширину) */
-    .photo-grid--three .photo-card:nth-child(3) {
-        grid-column: 1 / -1;
-        width: 100%;
+    /* 3 фото в одному ряду, як нижній ряд на сторінці укриттів */
+    .photo-grid--three .photo-card {
+        margin-top: 0;
+    }
+
+    .photo-grid--three .photo-card:nth-child(1) {
+        grid-column: 1 / span 2;
+        width: calc(100% + var(--m) * 2 / 3);
         margin-left: 0;
+        --shape: var(--shape-r);
+        --lt: 0px;
+        --lb: 0px;
+        --rt: 0px;
+        --rb: calc(var(--s) * 0.28);
+    }
+
+    .photo-grid--three .photo-card:nth-child(2) {
+        grid-column: 3 / span 2;
+        width: calc(100% + var(--m) * 2 / 3);
+        margin-left: calc(var(--m) / -3);
         --shape: var(--shape-lr);
         --lt: var(--s);
         --lb: calc(var(--s) * 0.72);
@@ -1322,8 +1337,25 @@ body.lightbox-open {
         --rb: calc(var(--s) * 0.28);
     }
 
-    .photo-grid--three .photo-card:nth-child(3) .photo-thumb-wrap {
-        aspect-ratio: 16 / 9;
+    .photo-grid--three .photo-card:nth-child(3) {
+        grid-column: 5 / span 2;
+        width: calc(100% + var(--m) * 2 / 3);
+        margin-left: calc(var(--m) * -2 / 3);
+        --shape: var(--shape-l);
+        --lt: var(--s);
+        --lb: calc(var(--s) * 0.72);
+        --rt: 0px;
+        --rb: 0px;
+    }
+
+    .photo-grid--three .photo-card .photo-thumb-wrap {
+        aspect-ratio: 1 / 1.3;
+    }
+
+    .photo-grid--three .photo-card .photo-plate {
+        top: 2px;
+        bottom: auto;
+        box-shadow: inset 0 -2px 0 var(--gold-dark);
     }
 }
 
@@ -1343,4 +1375,85 @@ body.lightbox-open {
 .terms-row--objects {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     margin-top: 0;
+}
+
+/* ---- меню розділів на сторінці «Інженерні мережі» ---- */
+html {
+    scroll-behavior: smooth;
+}
+
+.poster-heading {
+    scroll-margin-top: 16px;
+}
+
+.section-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--gold-dark);
+    background-color: #0d0a07;
+    background-image:
+        linear-gradient(to bottom, transparent 0, rgba(212, 175, 55, 0.9) 30%, rgba(212, 175, 55, 0.9) 70%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, rgba(212, 175, 55, 0.9) 30%, rgba(212, 175, 55, 0.9) 70%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, rgba(212, 175, 55, 0.9) 30%, rgba(212, 175, 55, 0.9) 70%, transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 1px 70%, 1px 70%, 1px 70%;
+    background-position: 25% 50%, 50% 50%, 75% 50%;
+}
+
+.section-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 10px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: clamp(11px, 1.05vw, 13px);
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.section-nav a:active,
+.section-nav a:focus-visible {
+    color: var(--gold);
+    background-color: rgba(212, 175, 55, 0.12);
+}
+
+@media (hover: hover) {
+    .section-nav a:hover {
+        color: var(--gold);
+        background-color: rgba(212, 175, 55, 0.12);
+    }
+}
+
+@media (max-width: 640px) {
+    .section-nav {
+        grid-template-columns: 1fr 1fr;
+        background-image:
+            linear-gradient(to bottom, transparent 0, rgba(212, 175, 55, 0.9) 25%, rgba(212, 175, 55, 0.9) 75%, transparent 100%),
+            linear-gradient(to right, transparent 0, rgba(212, 175, 55, 0.9) 12%, rgba(212, 175, 55, 0.9) 88%, transparent 100%);
+        background-size: 1px 80%, 100% 1px;
+        background-position: 50% 50%, 0 50%;
+    }
+
+    .section-nav a {
+        min-height: 52px;
+        padding: 8px 10px;
+    }
+
+    /* кнопка телефону з'являється з тією самою анімацією, що й кнопка «додому» */
+    .phone-widget {
+        animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.3s backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
