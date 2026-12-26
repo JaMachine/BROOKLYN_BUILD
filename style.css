@@ -1205,348 +1205,82 @@ body.menu-open {
 }
 
 /* ==========================================================================
-   19. ДЕСКТОП: ті самі правила списку, що й у мобільному меню (блоки 12–15)
+   19. ДЕСКТОП: логотип зверху колонки; пункти — у порядку мобільного меню, кнопки в десктопному стилі;
+       «Захисні споруди» відкривається вбік
    ========================================================================== */
 @media (min-width: 769px) {
-    .nav-menu .nav-btn,
-    .nav-menu .sub-nav-btn {
-        display: flex;
-        align-items: center;
-        width: 100%;
-        margin: 0;
-        background: transparent;
-        border: 0;
-        box-shadow: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        color: var(--text-light);
-        font-family: inherit;
-        font-weight: 600;
-        text-transform: uppercase;
-        text-decoration: none;
-        cursor: pointer;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-        -webkit-tap-highlight-color: transparent;
-        transition: color 0.2s ease, background-color 0.2s ease, text-shadow 0.2s ease;
+    /* усе вміщується по висоті екрана: розміри залежать від vh */
+    .header {
+        top: 4vh;
+        gap: clamp(12px, 3vh, 30px);
     }
 
-    /* стрілочка на пунктах з випадаючим меню */
-    .dropdown-wrapper > .nav-btn::after {
-        content: '';
-        flex: 0 0 auto;
-        width: 6px;
-        height: 6px;
-        margin-left: 10px;
-        border-right: 1.5px solid currentColor;
-        border-bottom: 1.5px solid currentColor;
-        transform: translateY(-2px) rotate(45deg);
-        transition: transform 0.25s ease;
-    }
-
-    .dropdown-wrapper > .nav-btn[aria-expanded="true"]::after {
-        transform: translateY(2px) rotate(225deg);
-    }
-
-    .nav-menu .nav-btn[aria-expanded="true"],
-    .nav-menu .nav-btn:active,
-    .nav-menu .nav-btn:focus-visible,
-    .nav-menu .sub-nav-btn:active,
-    .nav-menu .sub-nav-btn:focus-visible {
-        color: var(--gold);
-        background-color: rgba(212, 175, 55, 0.14);
-    }
-
-    @media (hover: hover) {
-        .nav-menu .nav-btn:hover,
-        .nav-menu .sub-nav-btn:hover {
-            color: var(--gold);
-            background-color: rgba(212, 175, 55, 0.14);
-            text-shadow: 0 0 14px rgba(212, 175, 55, 0.45), 0 2px 8px rgba(0, 0, 0, 0.9);
-            transform: none;
-        }
-    }
-}
-
-@media (min-width: 769px) {
-    .nav-menu {
-        padding: 36px 24px 100px;
-        justify-content: flex-start;
-    }
-
-    .nav-buttons-wrapper {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        gap: 0;
-        margin-top: 0;
-        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
-        background-size: calc(100% - 6px) 1px;
-        background-position: 6px 0;
-        background-repeat: no-repeat;
-    }
-
-    /* тонка золота лінія під кожним пунктом, затухає по краях */
-    .nav-buttons-wrapper > .dropdown-wrapper,
-    .nav-buttons-wrapper > .nav-btn {
-        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
-        background-size: calc(100% - 6px) 1px;
-        background-position: 6px 100%;
-        background-repeat: no-repeat;
-    }
-
-    .nav-menu .nav-btn {
-        justify-content: flex-start;
-        padding: 20px 6px;
-        font-size: 17px;
-        letter-spacing: 1.3px;
-        line-height: 1.3;
-    }
-
-    .nav-buttons-wrapper > .nav-btn {
-        background-color: transparent;
-    }
-
-    .dropdown-wrapper > .nav-btn::after {
-        margin-left: auto;
-    }
-
-    .dropdown-menu {
-        position: static;
-        width: 100%;
-        max-height: none;
-        overflow: visible;
-        margin-top: 0;
-        padding: 0 0 8px 14px;
-        gap: 0;
-        background: transparent;
-        transform: none;
-        opacity: 1;
-        visibility: visible;
-        animation: dd-in 0.25s ease;
-    }
-
-    .dropdown-menu.hidden {
-        display: none;
-    }
-
-    .nav-menu .sub-nav-btn {
-        justify-content: flex-start;
-        text-align: left;
-        padding: 15px 6px;
-        font-size: 15px;
-        font-weight: 500;
-        letter-spacing: 1.1px;
-        color: #d4d4d4;
-    }
-
-    .nav-menu .sub-nav-btn:not(:last-child) {
-        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
-        background-size: calc(100% - 6px) 1px;
-        background-position: 6px 100%;
-        background-repeat: no-repeat;
-    }
-
-    /* пункти «вилітають» при відкритті меню */
-    .nav-menu.open .nav-buttons-wrapper > * {
-        animation: menu-fly 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
-        animation-delay: calc(0.15s + var(--i, 0) * 0.07s);
-    }
-
-    .nav-buttons-wrapper > :nth-child(1) { --i: 0; }
-    .nav-buttons-wrapper > :nth-child(2) { --i: 1; }
-    .nav-buttons-wrapper > :nth-child(3) { --i: 2; }
-}
-
-@media (min-width: 769px) {
-    .nav-menu {
-        padding: 54px 24px 76px;
-    }
-
-    .menu-mobile-logo {
-        display: none;
-    }
-
-    .menu-mobile-logo img {
-        width: min(150px, 16vh);
+    .logo img {
+        width: min(15vw, 27vh, 260px);
         max-width: none;
         height: auto;
     }
 
-    /* список починається зверху; якщо не влазить, меню скролиться */
+    .nav-menu {
+        width: clamp(290px, 20vw, 330px);
+        gap: 0;
+    }
+
     .nav-buttons-wrapper {
-        margin: 0;
+        gap: clamp(7px, 1.5vh, 14px);
     }
 
-    .nav-menu.open .menu-mobile-logo img {
-        animation: menu-logo-in 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) 0.1s backwards;
-    }
-}
-
-@media (min-width: 769px) {
-    .nav-menu .nav-btn {
-        padding: 14px 6px;
-        font-size: 16px;
-        letter-spacing: 1.1px;
+    .nav-btn,
+    #services-dropdown > .sub-nav-btn {
+        padding: clamp(8px, 1.6vh, 14px) 18px;
+        letter-spacing: 1.2px;
     }
 
-    /* «Всі послуги»: заголовка немає, пункти завжди на місці й виглядають як звичайні пункти меню */
+    /* «Всі послуги»: без заголовка, пункти вишиковуються в загальний список */
     #services-btn {
         display: none;
     }
 
-    #services-dropdown,
-    #services-dropdown.hidden {
-        display: flex;
-        max-height: none;
-        overflow: visible;
-        padding: 0;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
-        animation: none;
-    }
-
-    #services-dropdown .sub-nav-btn {
-        padding: 14px 6px;
-        font-size: 16px;
-        font-weight: 600;
-        letter-spacing: 1.1px;
-        color: var(--text-light);
-    }
-
-    #structures-dropdown .sub-nav-btn {
-        padding: 14px 6px;
-        font-size: 16px;
-        font-weight: 600;
-        letter-spacing: 1.1px;
-        color: var(--text-light);
-    }
-
-    #services-dropdown .sub-nav-btn:not(:last-child) {
-        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
-        background-size: calc(100% - 6px) 1px;
-        background-position: 6px 100%;
-        background-repeat: no-repeat;
-    }
-
-    /* «Захисні споруди»: плавне розкриття висоти + пункти по черзі виїжджають */
-    #structures-dropdown,
-    #structures-dropdown.hidden {
-        display: flex;
-        overflow: hidden;
-        transform: none;
-        animation: none;
-        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.4s ease, visibility 0.4s;
-    }
-
-    #structures-dropdown {
-        max-height: 240px;
-    }
-
-    #structures-dropdown.hidden {
-        max-height: 0;
-        padding-bottom: 0;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-    }
-
-    #structures-dropdown:not(.hidden) .sub-nav-btn {
-        animation: dd-item-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-        animation-delay: calc(0.1s + var(--j, 0) * 0.07s);
-    }
-
-    #structures-dropdown .sub-nav-btn:nth-child(1) { --j: 0; }
-    #structures-dropdown .sub-nav-btn:nth-child(2) { --j: 1; }
-    #structures-dropdown .sub-nav-btn:nth-child(3) { --j: 2; }
-}
-
-@media (min-width: 769px) {
-    .dropdown-wrapper > .nav-btn::after {
-        display: none;
-    }
-
-    /* пункти «Всі послуги» стають прямими елементами загального списку,
-       щоб між ними можна було вставити «Захисні споруди» через order */
     .dropdown-wrapper--flat,
     #services-dropdown,
     #services-dropdown.hidden {
         display: contents;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
     }
 
-    #services-dropdown .sub-nav-btn {
-        background-image: linear-gradient(to right, rgba(212, 175, 55, 1) 0%, transparent 100%);
-        background-size: calc(100% - 6px) 1px;
-        background-position: 6px 100%;
-        background-repeat: no-repeat;
-    }
-
-    #services-dropdown .sub-nav-btn:nth-child(1) { order: 1; --i: 0; }
-    #services-dropdown .sub-nav-btn:nth-child(2) { order: 2; --i: 1; }
-    #services-dropdown .sub-nav-btn:nth-child(3) { order: 3; --i: 2; }
-    #services-dropdown .sub-nav-btn:nth-child(4) { order: 4; --i: 3; }
-    .nav-buttons-wrapper > .dropdown-wrapper:not(.dropdown-wrapper--flat) { order: 5; --i: 4; }
-    #services-dropdown .sub-nav-btn:nth-child(5) { order: 6; --i: 5; }
-    #to-contacts-btn { order: 7; --i: 6; }
-
-    /* пункти «вилітають» при відкритті меню (обгортка «Всі послуги» тепер без блоку) */
-    .nav-menu.open #services-dropdown .sub-nav-btn {
-        animation: menu-fly 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
-        animation-delay: calc(0.15s + var(--i, 0) * 0.07s);
-    }
-}
-
-/* ==========================================================================
-   20. ДЕСКТОП: логотип праворуч угорі, список пунктів — як у мобільному меню
-   ========================================================================== */
-@media (min-width: 769px) {
-    /* легке затемнення зліва, щоб текст меню читався на фото */
-    .main-hero-section::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 38%);
-    }
-
-    /* шапка займає весь екран; логотип і меню позиціонуються всередині неї */
-    .header {
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+    /* пункти послуг мають такий самий вигляд, як кнопки «Захисні споруди» та «Контакти» */
+    #services-dropdown > .sub-nav-btn {
         display: block;
-        gap: 0;
+        width: 100%;
+        text-align: left;
+        background: rgba(30, 30, 30, 0.6);
+        color: var(--text-light);
+        border: 2px solid var(--gold-dark);
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
     }
 
-    .logo {
-        position: absolute;
-        top: 9vh;
-        left: 77.6%;
-        transform: translateX(-50%);
+    #services-dropdown > .sub-nav-btn:hover {
+        background: rgba(10, 10, 10, 0.6);
+        color: var(--gold);
+        border-color: var(--gold);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7), 0 0 18px rgba(212, 175, 55, 0.2);
+        transform: none;
     }
 
-    .logo img {
-        width: clamp(200px, 15vw, 300px);
-        max-width: none;
-        height: auto;
-    }
-
-    .nav-menu {
-        position: absolute;
-        top: 9.8vh;
-        left: 20%;
-        width: clamp(280px, 20vw, 320px);
-        max-height: 86vh;
-        padding: 0;
-        gap: 0;
-        overflow-y: auto;
-        scrollbar-width: none;
-    }
-
-    .nav-menu::-webkit-scrollbar {
-        display: none;
-    }
+    /* порядок як у мобільному меню */
+    #services-dropdown > .sub-nav-btn:nth-child(1) { order: 1; }
+    #services-dropdown > .sub-nav-btn:nth-child(2) { order: 2; }
+    #services-dropdown > .sub-nav-btn:nth-child(3) { order: 3; }
+    #services-dropdown > .sub-nav-btn:nth-child(4) { order: 4; }
+    .nav-buttons-wrapper > .dropdown-wrapper:not(.dropdown-wrapper--flat) { order: 5; }
+    #services-dropdown > .sub-nav-btn:nth-child(5) { order: 6; }
+    #to-contacts-btn { order: 7; }
 }
